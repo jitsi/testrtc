@@ -311,8 +311,7 @@ Call.fetchTurnConfig_ = function(onSuccess, onError) {
   }
 
   xhr.onreadystatechange = onResult;
-  // API_KEY and TURN_URL is replaced with API_KEY environment variable via
-  // Gruntfile.js during build time by uglifyJS.
-  xhr.open('POST', TURN_URL + API_KEY, true);
+  // uglifyJS replaces TURN_URL with the value from Gruntfile.js at build time.
+  xhr.open('POST', TURN_URL, true);
   xhr.send();
 };
