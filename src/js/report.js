@@ -42,13 +42,15 @@ Report.prototype = {
 
   logTestRunResult: function(testName, status) {
     // Google Analytics event for the test result to allow to track how the
-    // test is doing in the wild.
-    ga('send', {
-      'hitType': 'event',
-      'eventCategory': 'Test',
-      'eventAction': status,
-      'eventLabel': testName,
-      'nonInteraction': 1
+    // test is doing in the wild. A throw here stops the whole test run, so
+    // skip the event when the analytics snippet is missing.
+    if (typeof gtag !== 'function') {
+      return;
+    }
+    gtag('event', status, {
+      'event_category': 'Test',
+      'event_label': testName,
+      'non_interaction': true
     });
   },
 
